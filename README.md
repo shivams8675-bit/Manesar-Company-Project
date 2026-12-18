@@ -2,7 +2,20 @@
 
 **Manufacturing Company Directory & Business Analytics**
 
-A client-ready, frontend-only Business Intelligence Dashboard built for discovering industrial enterprises in Manesar and Gurugram, analyzing financial/workforce/automation disclosures with full source traceability, and conducting direct business outreach.
+A pure static HTML5, CSS3, and Vanilla JavaScript Business Intelligence Dashboard built for discovering industrial enterprises in Manesar and Gurugram, analyzing financial/workforce/automation disclosures with full source traceability, and conducting direct business outreach.
+
+Requires **no React, no TypeScript runtime, no Node.js backend, and no build step** to deploy or run.
+
+## File Structure
+
+- `index.html` — Static HTML5 entry point (uses relative asset paths)
+- `style.css` — Pure CSS3 stylesheet (design tokens, grids, sticky/frozen explorer table, drawers, modals, print layout)
+- `script.js` — Vanilla JavaScript application logic (all 12 dashboard views, global filters, Chart.js rendering, SheetJS import/export, profile drawer)
+- `data.js` — Verified Batch 01 dataset (`40` companies, `32` columns, `163` research evidence records) preloaded into `window.MANESAR_DATA`
+- `icons.js` — Local SVG definitions for all dashboard icons (`window.LUCIDE_ICONS` / `window.renderIcon`)
+- `data/companies.json` & `data/research-evidence.json` — Raw JSON dataset files
+- `assets/vendor/` — Local static vendor scripts (`chart.umd.min.js` and `xlsx.full.min.js`)
+- `.nojekyll` — Ensures GitHub Pages serves all static files without Jekyll processing
 
 ## Dataset & Authenticity
 
@@ -41,19 +54,10 @@ A client-ready, frontend-only Business Intelligence Dashboard built for discover
    - `Research Evidence` sheet headers are detected from row 1.
 4. All KPIs, charts, directories, and filters recalculate immediately in the browser via SheetJS.
 
-## Updating Bundled Default Data
+## Static Deployment (Zero Build Step Required)
 
-Static JSON files are stored in:
-- `public/data/companies.json` & `src/data/companies.json`
-- `public/data/research-evidence.json` & `src/data/research-evidence.json`
+Upload or connect the repository files directly (`index.html`, `style.css`, `script.js`, `data.js`, `icons.js`, `data/`, `assets/`, `.nojekyll`) to any static host:
 
-## Building & Deploying to Hostinger (Static Web Hosting)
-
-This application builds into a pure static bundle (HTML, CSS, JS, and JSON assets) requiring **no backend server, Node.js runtime, or database**:
-
-```bash
-npm install
-npm run build
-```
-
-Upload the entire contents of the generated `dist/` folder to Hostinger's `public_html/` directory via File Manager or FTP.
+- **GitHub Pages**: Push to your repository and enable **Settings → Pages → Deploy from a branch** (`main` / `root (/)`). Relative paths and `.nojekyll` work automatically on both root domains and project subpaths (`username.github.io/repo-name/`).
+- **Netlify / Cloudflare Pages**: Connect the repository with **no build command** (or leave build command blank) and set publish directory to `.` (root).
+- **Hostinger**: Upload `index.html`, `style.css`, `script.js`, `data.js`, `icons.js`, `data/`, and `assets/` directly into `public_html/` via File Manager or FTP.

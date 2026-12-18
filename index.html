@@ -8,7 +8,7 @@
       name="description"
       content="Manufacturing Company Directory & Business Analytics Dashboard for Manesar and Gurugram industrial enterprises."
     />
-    <meta property="og:title" content="Manesar & Gurugram Industrial Intelligence" />
+    <meta property="og:title" content="Manesar &amp; Gurugram Industrial Intelligence" />
     <meta
       property="og:description"
       content="Manufacturing Company Directory & Business Analytics Dashboard for Manesar and Gurugram industrial enterprises."
@@ -21,9 +21,37 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="./style.css" />
   </head>
-  <body class="bg-[#F5F7FA] text-[#1E293B] antialiased">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body>
+    <div id="app" class="app-shell">
+      <!-- Desktop Sidebar & Mobile Drawer rendered dynamically by script.js -->
+      <aside id="desktop-sidebar" class="sidebar-desktop" aria-label="Sidebar Navigation"></aside>
+      <div id="mobile-drawer-root"></div>
+
+      <div class="app-content-column">
+        <header id="topbar" class="topbar no-print"></header>
+        <section id="global-filter-bar" class="global-filter-bar no-print" hidden></section>
+        <main id="main-viewport" class="main-viewport"></main>
+      </div>
+    </div>
+
+    <!-- Profile Slide-Over Drawer -->
+    <div id="profile-drawer-root"></div>
+
+    <!-- Import Excel / CSV Modal -->
+    <div id="import-modal-root" class="no-print"></div>
+
+    <!-- Toast Notification -->
+    <div id="toast-root" class="no-print" aria-live="polite"></div>
+
+    <!-- Vendor Libraries (Local static copies — zero CDN/build dependency) -->
+    <script src="./assets/vendor/chart.umd.min.js"></script>
+    <script src="./assets/vendor/xlsx.full.min.js"></script>
+    <!-- Dataset & Icon Definitions -->
+    <script src="./data.js"></script>
+    <script src="./icons.js"></script>
+    <!-- Main Application Logic -->
+    <script src="./script.js"></script>
   </body>
 </html>
